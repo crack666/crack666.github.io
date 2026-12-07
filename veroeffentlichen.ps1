@@ -18,10 +18,11 @@ $daten = Join-Path $env:USERPROFILE '.config\crack666.github.io\betreiber.toml'
 python (Join-Path $PSScriptRoot 'bauen.py') --daten $daten
 if ($LASTEXITCODE -ne 0) { throw 'Bau fehlgeschlagen, nichts veroeffentlicht' }
 
-# 2. Secret setzen. gh liest den Wert von stdin; ohne UTF-8 macht PowerShell 5.1 Umlaute zu '?'
-$OutputEncoding = New-Object System.Text.UTF8Encoding $false
-Get-Content -Raw -Encoding UTF8 $daten | gh secret set BETREIBER_TOML --repo $repo
-if ($LASTEXITCODE -ne 0) { throw 'gh secret set fehlgeschlagen' }
+# 2. Secret setzen. gh liest den Wert von stdin. Die Datei geht Byte fuer Byte hinein: Ueber die
+#    PowerShell-Pipe setzte 5.1 am 07.12.2026 eine BOM davor, und der Bau bei GitHub scheiterte.
+$gh = Start-Process gh -ArgumentList 'secret', 'set', 'BETREIBER_TOML', '--repo', $repo `
+    -RedirectStandardInput $daten -NoNewWindow -Wait -PassThru
+if ($gh.ExitCode -ne 0) { throw 'gh secret set fehlgeschlagen' }
 
 # 3. Workflow starten und abwarten
 $vorher = gh run list --repo $repo --workflow seite.yml --limit 1 --json databaseId --jq '.[0].databaseId'

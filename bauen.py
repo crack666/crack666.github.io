@@ -43,7 +43,8 @@ def platzhalter(wert: str) -> bool:
 def betreiber_laden(datei: Path, beispiel: bool) -> dict[str, str]:
     if not datei.is_file():
         sys.exit(f"Fehlt: {datei}\nVorlage kopieren: {BEISPIEL}")
-    roh = tomllib.loads(datei.read_text(encoding="utf-8"))
+    # utf-8-sig: Notepad und PowerShell 5.1 setzen gern eine BOM davor, tomllib scheitert sonst an Zeile 1
+    roh = tomllib.loads(datei.read_text(encoding="utf-8-sig"))
     fehler = []
     for k in PFLICHT:
         w = str(roh.get(k, "")).strip()
