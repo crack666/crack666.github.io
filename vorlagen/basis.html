@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{SPRACHE}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+{{ROBOTS}}<title>{{TITEL}}</title>
+{{ICON}}<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0b0b10; color: #e8e6f0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .25rem; color: #fff; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; color: #b388ff; }
+  a { color: #00e5ff; }
+  .leise { color: #a29fb3; font-size: .9rem; }
+  .kopf { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.5rem; text-decoration: none; color: inherit; }
+  .kopf img { width: 48px; height: 48px; border-radius: 12px; }
+  .kopf span { font-weight: 600; font-size: 1.1rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid #2a2836; }
+  th { color: #a29fb3; font-weight: 600; }
+  address { font-style: normal; }
+  nav.fuss { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #2a2836; font-size: .9rem; }
+  nav.fuss a { margin-right: 1.2rem; }
+  .banner { background: #b00020; color: #fff; padding: .6rem 1rem; text-align: center; font-weight: 600; }
+</style>
+</head>
+<body>
+{{BANNER}}<main>
+{{KOPF}}
+{{INHALT}}
+<nav class="fuss">
+{{FUSS}}
+</nav>
+</main>
+</body>
+</html>

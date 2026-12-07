@@ -1,0 +1,13 @@
+# Music Sync for Hue (Android, Google Play)
+NAME = "Music Sync for Hue"
+KURZ = "turns the music on your Android phone into a live light show on Philips Hue lights."
+
+# Stand der Datenschutzerklaerung. Bei jeder inhaltlichen Aenderung nachziehen.
+STAND_DE = "7. Dezember 2026"
+STAND_EN = "7 December 2026"
+
+# Seite = Vorlage <seite>.html, Wert = Sprache der Seite
+[seiten]
+index = "en"
+privacy = "en"
+datenschutz = "de"

@@ -1,0 +1,17 @@
+# Vorlage fuer Impressum und Datenschutzerklaerungen.
+#
+# Kopieren nach %USERPROFILE%\.config\crack666.github.io\betreiber.toml und dort die echten Daten
+# eintragen. Die Datei liegt bewusst nicht im Repo; veroeffentlichen.ps1 legt sie als Secret
+# BETREIBER_TOML bei GitHub ab, der Workflow baut die Seite daraus.
+# Werte in [eckigen Klammern] gelten als Platzhalter; solange einer uebrig ist, bricht bauen.py ab.
+
+NAME = "[Vorname Nachname]"
+STRASSE = "[Strasse Hausnummer]"
+PLZ_ORT = "[PLZ Ort]"
+LAND = "Deutschland"
+# Oeffentliche Kontaktadresse, steht auf jeder Seite und gehoert auch in die Play Console.
+# Am besten ein eigenes Postfach nur fuer die Apps.
+EMAIL = "[kontakt@beispiel.de]"
+# Optional, leer = Zeile entfaellt. Ein zweiter schneller Kontaktweg neben der E-Mail ist fuers
+# Impressum ueblich; Google Play zeigt bei Haendlerstatus ohnehin eine Telefonnummer an.
+TELEFON = ""

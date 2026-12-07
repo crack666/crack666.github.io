@@ -1,0 +1,67 @@
+# Baut die Seite aus vorlagen/ und apps/ und veroeffentlicht sie auf GitHub Pages.
+# Name und Anschrift kommen aus dem Secret BETREIBER_TOML (setzt veroeffentlichen.ps1), nie aus
+# dem Repo. Fehlt das Secret, baut der Lauf nur mit Beispieldaten zur Probe und veroeffentlicht nichts.
+name: Seite
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    outputs:
+      echt: ${{ steps.daten.outputs.echt }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: daten
+        name: Betreiberdaten
+        env:
+          BETREIBER_TOML: ${{ secrets.BETREIBER_TOML }}
+        run: |
+          if [ -n "$BETREIBER_TOML" ]; then
+            printf '%s\n' "$BETREIBER_TOML" > "$RUNNER_TEMP/betreiber.toml"
+            echo "echt=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Secret BETREIBER_TOML fehlt: nur Probebau mit Beispieldaten, nichts wird veroeffentlicht"
+            echo "echt=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Bauen
+        env:
+          ECHT: ${{ steps.daten.outputs.echt }}
+        run: |
+          if [ "$ECHT" = true ]; then
+            python3 bauen.py --daten "$RUNNER_TEMP/betreiber.toml"
+          else
+            python3 bauen.py --beispiel
+          fi
+          rm -f "$RUNNER_TEMP/betreiber.toml"
+
+      - if: steps.daten.outputs.echt == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  veroeffentlichen:
+    needs: bauen
+    if: needs.bauen.outputs.echt == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
